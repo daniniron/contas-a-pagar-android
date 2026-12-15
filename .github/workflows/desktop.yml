@@ -1,0 +1,40 @@
+name: Gerar instalador Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ["desktop/**", ".github/workflows/desktop.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+      - name: Ajustar versão
+        run: npm version "1.0.${GITHUB_RUN_NUMBER}" --no-git-tag-version --allow-same-version
+      - name: Compilar instalador
+        run: npx electron-builder --win nsis --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ContasAPagar-Windows
+          path: desktop/dist/ContasAPagar-Setup.exe
+      - name: Publicar versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "windows-v1.0.${GITHUB_RUN_NUMBER}" dist/ContasAPagar-Setup.exe \
+            --title "Contas a pagar para Windows 1.0.${GITHUB_RUN_NUMBER}" \
+            --notes "Baixe ContasAPagar-Setup.exe no computador e execute para instalar."

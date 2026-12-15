@@ -1,8 +1,9 @@
-name: Gerar APK
+name: Gerar APK Android
 
 on:
   push:
     branches: [main]
+    paths-ignore: ["desktop/**", ".github/workflows/desktop.yml", "README.md"]
   workflow_dispatch:
 
 permissions:

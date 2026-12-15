@@ -1,0 +1,32 @@
+{
+  "name": "contas-a-pagar",
+  "productName": "Contas a pagar",
+  "version": "1.0.0",
+  "description": "Contas a pagar da empresa com aviso no dia do vencimento",
+  "main": "main.js",
+  "author": "Fratelli",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "br.com.fratelli.contas",
+    "productName": "Contas a pagar",
+    "files": ["main.js", "preload.js", "app/**/*"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": { "target": "nsis", "icon": "build/icon.png", "artifactName": "ContasAPagar-Setup.${ext}" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Contas a pagar"
+    }
+  }
+}
